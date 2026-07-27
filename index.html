@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panduan Penggunaan Sistem PERSIMANU</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --forest:#2f4a32; --forest-2:#3c5a3f; --forest-deep:#22381f;
+    --gold:#c2911b; --gold-soft:#f2c94c; --khaki:#8a7a3c;
+    --parchment:#f6f1e4; --paper:#fffdf7; --ink:#241c14; --ink-soft:#5d5346;
+    --line:#e6ddc8; --line-2:#efe8d6;
+    --red:#b23b2e; --green:#3f7d4f; --amber:#bf8514; --blue:#2f6080;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    color:var(--ink); background:var(--parchment); line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .doc{max-width:860px; margin:0 auto; background:var(--paper);}
+
+  /* ===== COVER ===== */
+  .cover{
+    position:relative; overflow:hidden; color:var(--parchment);
+    background:
+      radial-gradient(70% 90% at 82% -10%, rgba(242,201,76,.20), transparent 60%),
+      radial-gradient(60% 80% at 0% 110%, rgba(138,122,60,.22), transparent 55%),
+      linear-gradient(160deg, var(--forest-2), var(--forest-deep));
+    padding:64px 56px 58px;
+  }
+  .cover::before{
+    content:""; position:absolute; inset:0; opacity:.05;
+    background-image:linear-gradient(var(--parchment) 1px,transparent 1px),linear-gradient(90deg,var(--parchment) 1px,transparent 1px);
+    background-size:42px 42px;
+  }
+  .cover .topbar{position:absolute; top:0; left:0; right:0; height:5px;
+    background:linear-gradient(90deg,var(--gold-soft),var(--khaki),var(--forest));}
+  .cover .shine{position:absolute; top:5px; left:0; height:2px; width:40%;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);
+    animation:sweep 5s ease-in-out infinite;}
+  @keyframes sweep{0%{left:-40%}60%,100%{left:120%}}
+  .cover .inner{position:relative; z-index:1;}
+  .emblem{
+    width:84px; height:84px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, var(--gold-soft), var(--gold));
+    display:flex; align-items:center; justify-content:center;
+    font-size:40px; color:var(--forest-deep); box-shadow:0 10px 30px rgba(0,0,0,.35);
+    margin-bottom:26px;
+  }
+  .kicker{font-family:'Plus Jakarta Sans'; font-weight:800; letter-spacing:.32em;
+    text-transform:uppercase; font-size:11px; color:var(--gold-soft); margin-bottom:14px;}
+  .cover h1{font-family:'Fraunces',serif; font-weight:900; font-size:46px; line-height:1.02;
+    letter-spacing:-.5px; margin-bottom:6px;}
+  .cover h1 .gold{color:var(--gold-soft);}
+  .cover .sub{font-family:'Fraunces',serif; font-weight:500; font-style:italic;
+    font-size:19px; color:#e9e0c8; margin-top:14px; max-width:560px;}
+  .cover .meta{margin-top:30px; display:flex; flex-wrap:wrap; gap:10px;}
+  .cover .pill{border:1px solid rgba(246,241,228,.28); background:rgba(246,241,228,.07);
+    padding:7px 14px; border-radius:999px; font-size:12.5px; font-weight:600; color:#f1ead6;}
+  .cover .for{margin-top:30px; font-size:13px; color:#cfc6ad;}
+  .cover .for b{color:var(--gold-soft);}
+
+  /* ===== LAYOUT ===== */
+  .body{padding:46px 56px 64px;}
+  @media(max-width:680px){.cover{padding:46px 26px;}.cover h1{font-size:34px;}.body{padding:34px 22px 48px;}}
+
+  /* ===== TOC ===== */
+  .toc{background:linear-gradient(180deg,#fbf7ec,#f6f1e4); border:1px solid var(--line);
+    border-radius:16px; padding:26px 30px; margin-bottom:40px;}
+  .toc h2{font-family:'Fraunces',serif; font-size:15px; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--khaki); margin-bottom:14px;}
+  .toc ol{list-style:none; counter-reset:t; columns:1; gap:0;}
+  @media(min-width:620px){.toc ol{columns:2; column-gap:34px;}}
+  .toc li{counter-increment:t; break-inside:avoid; margin-bottom:3px;}
+  .toc a{display:flex; gap:10px; align-items:baseline; text-decoration:none; color:var(--ink);
+    padding:6px 8px; border-radius:8px; transition:background .18s, transform .18s, color .18s;}
+  .toc a:hover{background:#fff; transform:translateX(4px); color:var(--forest);}
+  .toc a::before{content:counter(t,decimal-leading-zero); font-family:'JetBrains Mono',monospace;
+    font-size:12px; font-weight:700; color:var(--gold); min-width:22px;}
+  .toc a span{font-weight:600; font-size:14.5px;}
+
+  /* ===== SECTIONS ===== */
+  section{margin-bottom:46px; scroll-margin-top:20px;}
+  .sec-head{display:flex; align-items:center; gap:14px; margin-bottom:8px;
+    padding-bottom:14px; border-bottom:2px solid var(--line);}
+  .sec-no{font-family:'JetBrains Mono',monospace; font-weight:700; font-size:13px; color:#fff;
+    background:var(--forest); width:34px; height:34px; border-radius:9px;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+  .sec-head h2{font-family:'Fraunces',serif; font-weight:700; font-size:26px; color:var(--forest);
+    letter-spacing:-.3px; line-height:1.1;}
+  .lead{color:var(--ink-soft); font-size:15.5px; margin:14px 0 22px; max-width:680px;}
+  p{margin-bottom:13px; font-size:15.5px;}
+  strong{color:var(--ink);}
+  h3{font-family:'Fraunces',serif; font-weight:600; font-size:19px; color:var(--forest-2);
+    margin:26px 0 10px;}
+
+  /* ===== ROLE CARDS ===== */
+  .roles{display:grid; grid-template-columns:1fr; gap:14px;}
+  @media(min-width:640px){.roles{grid-template-columns:repeat(3,1fr);}}
+  .role{border:1px solid var(--line); border-radius:14px; padding:20px; background:#fff;
+    position:relative; overflow:hidden; transition:transform .2s, box-shadow .2s, border-color .2s;}
+  .role:hover{transform:translateY(-3px); box-shadow:0 12px 26px rgba(47,74,50,.12); border-color:var(--gold);}
+  .role .ic{font-size:26px;}
+  .role h4{font-family:'Fraunces',serif; font-size:17px; color:var(--forest); margin:8px 0 6px;}
+  .role p{font-size:13.5px; color:var(--ink-soft); margin:0;}
+  .role .tag{position:absolute; top:0; left:0; right:0; height:4px;}
+  .t-admin{background:var(--gold);} .t-juri{background:var(--forest);} .t-op{background:var(--khaki);}
+
+  /* ===== FLOW ===== */
+  .flow{display:grid; grid-template-columns:1fr; gap:0;}
+  @media(min-width:600px){.flow{grid-template-columns:1fr 1fr; gap:14px;}}
+  .fstep{display:flex; gap:14px; padding:14px 4px; border-bottom:1px dashed var(--line);}
+  @media(min-width:600px){.fstep{border:1px solid var(--line); border-radius:12px; padding:14px; background:#fff;
+    transition:transform .2s, box-shadow .2s;} .fstep:hover{transform:translateY(-2px); box-shadow:0 8px 18px rgba(0,0,0,.06);}}
+  .fstep .n{font-family:'JetBrains Mono',monospace; font-weight:700; color:var(--gold);
+    font-size:20px; min-width:26px;}
+  .fstep .who{display:inline-block; font-size:10.5px; font-weight:800; letter-spacing:.08em;
+    text-transform:uppercase; padding:2px 8px; border-radius:999px; margin-bottom:4px;}
+  .w-op{background:#efe7d2; color:var(--khaki);} .w-ad{background:#f6e6bd; color:#9a7410;}
+  .w-ju{background:#dce7dc; color:var(--forest);} .w-sys{background:#e7e1d2; color:#6b6048;}
+  .fstep b{display:block; font-size:14.5px; color:var(--ink);}
+  .fstep small{color:var(--ink-soft); font-size:12.5px;}
+
+  /* ===== STEP CARDS ===== */
+  .steps{counter-reset:s;}
+  .step{position:relative; padding:18px 20px 18px 64px; border:1px solid var(--line);
+    border-radius:14px; background:#fff; margin-bottom:14px; transition:border-color .2s, box-shadow .2s, transform .2s;}
+  .step:hover{border-color:var(--gold); box-shadow:0 10px 22px rgba(47,74,50,.08); transform:translateY(-2px);}
+  .step::before{counter-increment:s; content:counter(s); position:absolute; left:18px; top:18px;
+    width:32px; height:32px; border-radius:50%; background:var(--forest); color:var(--gold-soft);
+    font-family:'JetBrains Mono',monospace; font-weight:700; display:flex; align-items:center;
+    justify-content:center; font-size:14px;}
+  .step h4{font-family:'Fraunces',serif; font-size:17px; color:var(--forest); margin-bottom:6px;}
+  .step p, .step li{font-size:14.5px;}
+  .step ul{margin:6px 0 4px 18px;} .step li{margin-bottom:4px;}
+  .menu{display:inline-block; background:var(--parchment); border:1px solid var(--line);
+    border-radius:7px; padding:1px 8px; font-weight:700; color:var(--forest-2); font-size:13.5px;
+    white-space:nowrap;}
+  .next{margin-top:10px; font-size:13px; color:var(--ink-soft); background:#f8f3e6;
+    border-left:3px solid var(--gold); padding:8px 12px; border-radius:0 8px 8px 0;}
+  .next b{color:var(--khaki);}
+
+  /* ===== CALLOUTS ===== */
+  .note{border-radius:12px; padding:14px 16px; margin:16px 0; font-size:14px; display:flex; gap:10px;}
+  .note .e{font-size:18px; line-height:1.3;}
+  .note.tip{background:#f3efe0; border:1px solid var(--line); border-left:4px solid var(--gold);}
+  .note.warn{background:#fbeeea; border:1px solid #ecc9c2; border-left:4px solid var(--red); color:#7d2a20;}
+  .note.ok{background:#eef5ee; border:1px solid #cfe2cf; border-left:4px solid var(--green); color:#2c5a37;}
+  .note b{color:inherit;}
+
+  /* ===== TABLES ===== */
+  table{width:100%; border-collapse:collapse; margin:14px 0 6px; font-size:13.5px;
+    border:1px solid var(--line); border-radius:12px; overflow:hidden;}
+  thead th{background:var(--forest); color:var(--parchment); text-align:left; padding:11px 13px;
+    font-weight:700; font-size:12.5px; letter-spacing:.02em;}
+  tbody td{padding:10px 13px; border-top:1px solid var(--line-2); vertical-align:top;}
+  tbody tr:nth-child(even){background:#fbf7ec;}
+  tbody tr{transition:background .15s;} tbody tr:hover{background:#f4edd9;}
+  td code, .mono{font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--forest-2);
+    background:#f1ecdc; padding:1px 6px; border-radius:5px; word-break:break-all;}
+  .badge{display:inline-block; font-size:11px; font-weight:700; padding:2px 9px; border-radius:999px; white-space:nowrap;}
+  .b-green{background:#e3f0e3; color:#2c5a37;} .b-amber{background:#f7ead0; color:#9a7410;}
+  .b-red{background:#f6ddd8; color:#9a2c20;} .b-gray{background:#e9e4d6; color:#6b6048;}
+  .b-blue{background:#dde9f0; color:#234f6b;}
+
+  /* ===== FAQ ===== */
+  .faq .q{font-weight:800; color:var(--forest); font-size:15px; margin-top:16px;
+    display:flex; gap:9px;}
+  .faq .q .qm{color:var(--gold); font-family:'Fraunces',serif;}
+  .faq .a{color:var(--ink-soft); font-size:14.5px; margin:4px 0 0 26px;}
+
+  /* ===== FOOTER ===== */
+  .foot{background:var(--forest-deep); color:#cfc6ad; padding:30px 56px; font-size:13px;
+    display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px;}
+  .foot b{color:var(--gold-soft); font-family:'Fraunces',serif;}
+  @media(max-width:680px){.foot{padding:26px;}}
+
+  /* ===== PRINT / PDF ===== */
+  @page{size:A4; margin:14mm;}
+  @media print{
+    body{background:#fff;}
+    .doc{max-width:none; box-shadow:none;}
+    .cover{padding:40px 38px; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+    .cover .shine{display:none;}
+    .body{padding:24px 4px;}
+    .foot{-webkit-print-color-adjust:exact; print-color-adjust:exact;}
+    *{-webkit-print-color-adjust:exact !important; print-color-adjust:exact !important;}
+    section, .step, .role, .fstep, .note, table, h3, .sec-head{break-inside:avoid; page-break-inside:avoid;}
+    .toc a:hover, .step:hover, .role:hover, .fstep:hover{transform:none; box-shadow:none;}
+    a{color:inherit; text-decoration:none;}
+  }
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <!-- ===================== COVER ===================== -->
+  <header class="cover">
+    <div class="topbar"></div><div class="shine"></div>
+    <div class="inner">
+      <div class="emblem">⚜</div>
+      <div class="kicker">LP Ma'arif NU · Kabupaten Jepara</div>
+      <h1>Panduan Penggunaan<br>Sistem <span class="gold">PERSIMANU</span></h1>
+      <p class="sub">Sistem Penilaian Lomba Kepramukaan — dari pendaftaran kontingen hingga papan juara, dalam satu platform.</p>
+      <div class="meta">
+        <span class="pill">📘 Buku Panduan Pengguna</span>
+        <span class="pill"> 3 Jenis Pengguna</span>
+        <span class="pill">🔄 Alur Lengkap</span>
+      </div>
+      <p class="for">Disiapkan untuk <b>Panitia / Admin</b>, <b>Juri</b>, dan <b>Operator Sekolah</b>.</p>
+    </div>
+  </header>
+
+  <div class="body">
+
+    <!-- ===================== TOC ===================== -->
+    <nav class="toc">
+      <h2>Daftar Isi</h2>
+      <ol>
+        <li><a href="#sekilas"><span>Sekilas Tentang Sistem</span></a></li>
+        <li><a href="#alur"><span>Alur Besar Kegiatan</span></a></li>
+        <li><a href="#operator"><span>Panduan Operator Sekolah</span></a></li>
+        <li><a href="#juri"><span>Panduan Juri</span></a></li>
+        <li><a href="#admin"><span>Panduan Admin / Panitia</span></a></li>
+        <li><a href="#akun"><span>Akun Masuk (Login)</span></a></li>
+        <li><a href="#status"><span>Arti Status & Warna</span></a></li>
+        <li><a href="#tips"><span>Tips & Hal Penting</span></a></li>
+        <li><a href="#faq"><span>Pertanyaan yang Sering Muncul</span></a></li>
+      </ol>
+    </nav>
+
+    <!-- ===================== 1. SEKILAS ===================== -->
+    <section id="sekilas">
+      <div class="sec-head"><div class="sec-no">1</div><h2>Sekilas Tentang Sistem</h2></div>
+      <p class="lead">Sistem PERSIMANU adalah aplikasi berbasis web untuk mengelola seluruh rangkaian lomba kepramukaan — mulai dari sekolah mendaftarkan kontingennya, mengunggah bukti pembayaran, mengisi data peserta, hingga juri memberi nilai dan panitia mengumumkan juara. Semua dilakukan secara online, rapi, dan tercatat.</p>
+      <p>Sistem ini dipakai oleh <strong>tiga jenis pengguna</strong>, masing-masing dengan tugas yang berbeda. Anda cukup membaca bagian yang sesuai dengan peran Anda.</p>
+      <div class="roles">
+        <div class="role"><span class="tag t-op"></span><div class="ic">🏫</div><h4>Operator Sekolah</h4><p>Wakil pangkalan/sekolah. Mendaftarkan kontingen, membayar, mengisi data siswa & pendamping, serta memilih lomba yang diikuti.</p></div>
+        <div class="role"><span class="tag t-juri"></span><div class="ic">👨‍⚖️</div><h4>Juri</h4><p>Memberi nilai pada regu peserta sesuai lomba yang ditugaskan kepadanya. Nilai otomatis dirata-rata dan terkunci setelah disimpan.</p></div>
+        <div class="role"><span class="tag t-admin"></span><div class="ic">🛠️</div><h4>Admin / Panitia</h4><p>Mengatur lomba & kriteria, memverifikasi pembayaran & data, menentukan nomor urut tampil, serta merekap dan mengumumkan juara.</p></div>
+      </div>
+      <div class="note tip"><span class="e">💡</span><div><b>Catatan:</b> Tampilan, nama menu, atau urutan tombol bisa sedikit berbeda mengikuti pembaruan sistem. Jika ada selisih kecil, ikuti nama menu yang paling mirip dengan panduan ini.</div></div>
+    </section>
+
+    <!-- ===================== 2. ALUR ===================== -->
+    <section id="alur">
+      <div class="sec-head"><div class="sec-no">2</div><h2>Alur Besar Kegiatan</h2></div>
+      <p class="lead">Gambaran utuh dari awal sampai akhir. Dengan memahami alur ini, Anda akan tahu <em>mengapa</em> setiap langkah dilakukan dan <em>menunggu siapa</em> pada tiap tahap.</p>
+      <div class="flow">
+        <div class="fstep"><div class="n">1</div><div><span class="who w-op">Operator</span><b>Daftar kontingen</b><small>Sekolah mengisi formulir kesediaan ikut event.</small></div></div>
+        <div class="fstep"><div class="n">2</div><div><span class="who w-op">Operator</span><b>Unggah bukti bayar</b><small>Foto/scan bukti transfer pembayaran.</small></div></div>
+        <div class="fstep"><div class="n">3</div><div><span class="who w-ad">Admin</span><b>Setujui pembayaran</b><small>Panitia memeriksa & menyetujui bukti bayar.</small></div></div>
+        <div class="fstep"><div class="n">4</div><div><span class="who w-op">Operator</span><b>Isi biodata peserta</b><small>Data siswa & pendamping (+ surat sehat).</small></div></div>
+        <div class="fstep"><div class="n">5</div><div><span class="who w-ad">Admin</span><b>Verifikasi biodata</b><small>Panitia menyetujui data per orang.</small></div></div>
+        <div class="fstep"><div class="n">6</div><div><span class="who w-op">Operator</span><b>Alokasi lomba</b><small>Pilih lomba, golongan, susun regu (maks 10 siswa + 1 pendamping).</small></div></div>
+        <div class="fstep"><div class="n">7</div><div><span class="who w-ad">Admin</span><b>Nomor urut & kunci</b><small>Panitia memberi nomor tampil & mengunci regu.</small></div></div>
+        <div class="fstep"><div class="n">8</div><div><span class="who w-ju">Juri</span><b>Menilai regu</b><small>Juri mengisi nilai per komponen; terkunci otomatis.</small></div></div>
+        <div class="fstep"><div class="n">9</div><div><span class="who w-ad">Admin</span><b>Rekap & juara</b><small>Peringkat, juara per lomba, dan juara umum.</small></div></div>
+        <div class="fstep"><div class="n">10</div><div><span class="who w-sys">Sistem</span><b>Papan publik</b><small>Klasemen tampil di halaman publik & bisa diunduh.</small></div></div>
+      </div>
+      <div class="note ok"><span class="e">✅</span><div>Setiap panah di atas dijaga oleh sistem: data tidak bisa melompati tahap, dan tiap peran hanya melihat miliknya sendiri.</div></div>
+    </section>
+
+    <!-- ===================== 3. OPERATOR ===================== -->
+    <section id="operator">
+      <div class="sec-head"><div class="sec-no">3</div><h2>Panduan Operator Sekolah</h2></div>
+      <p class="lead">Bagian ini untuk wakil sekolah/pangkalan yang mendaftarkan dan mengurus kontingen. Ikuti langkah 3.1 sampai 3.8 secara berurutan.</p>
+
+      <div class="steps">
+        <div class="step"><h4>Masuk ke sistem (Login)</h4>
+          <p>Buka alamat sistem yang diberikan panitia, lalu masukkan <strong>email</strong> dan <strong>kata sandi</strong> akun operator sekolah Anda. Setelah masuk, Anda akan langsung berada di halaman <span class="menu">Pendaftaran</span>.</p></div>
+
+        <div class="step"><h4>Daftarkan kontingen ke event</h4>
+          <p>Di halaman <span class="menu">Pendaftaran</span>, lihat event yang sedang membuka pendaftaran. Klik tombol <span class="menu">Daftar</span>, lalu isi formulir kesediaan (nama kontingen, narahubung, dll) dan simpan.</p>
+          <div class="next"><b>Setelah ini:</b> status kontingen menjadi <em>draft</em> / menunggu pembayaran.</div></div>
+
+        <div class="step"><h4>Unggah bukti pembayaran</h4>
+          <p>Klik tombol <span class="menu">📤 Upload Bayar</span> pada kontingen Anda, lalu unggah foto/scan bukti transfer (format JPG/PNG/PDF, maks 2 MB). Simpan.</p>
+          <div class="next"><b>Setelah ini:</b> tunggu panitia menyetujui pembayaran Anda (lihat langkah Admin 5.3).</div></div>
+
+        <div class="step"><h4>Isi biodata siswa</h4>
+          <p>Setelah pembayaran disetujui, tombol <span class="menu">📋 Isi Biodata</span> akan muncul. Buka <span class="menu">Biodata Siswa</span>, lalu klik <span class="menu">✨ Tambah Siswa</span>. Isi data siswa (nama, NISN, jenis kelamin, golongan, dll). Anda juga bisa mengunggah <strong>surat keterangan sehat</strong> pada bagian paling bawah formulir.</p>
+          <ul><li>Isi satu per satu untuk seluruh siswa yang ikut.</li><li>Data yang sudah <em>disetujui panitia</em> akan terkunci (tidak bisa diubah lagi).</li></ul></div>
+
+        <div class="step"><h4>Isi biodata pendamping / pembina</h4>
+          <p>Buka <span class="menu">Pendamping</span>, klik <span class="menu">Tambah Pendamping</span>, lalu isi data pembina (nama, jabatan, asal instansi, golongan binaan, dll) dan simpan.</p></div>
+
+        <div class="step"><h4>Tunggu verifikasi biodata oleh panitia</h4>
+          <p>Panitia akan memeriksa data siswa & pendamping satu per satu. Anda bisa melihat statusnya: <span class="badge b-amber">Menunggu</span>, <span class="badge b-green">Disetujui</span>, atau <span class="badge b-red">Ditolak</span>. Jika ada yang ditolak, akan ada <strong>catatan</strong> — perbaiki datanya, lalu simpan ulang.</p></div>
+
+        <div class="step"><h4>Alokasi lomba (pilih lomba yang diikuti)</h4>
+          <p>Buka <span class="menu">🏅 Alokasi Lomba</span>, lalu <span class="menu">Tambah Alokasi</span>. Pada formulir:</p>
+          <ul>
+            <li>Pilih <strong>lomba</strong> dan <strong>golongan</strong> regu.</li>
+            <li>Centang siswa yang ikut regu ini — <strong>maksimal 10 siswa</strong> per regu (ada penghitung otomatis).</li>
+            <li>Pilih <strong>1 pendamping</strong> yang mendampingi regu tersebut.</li>
+          </ul>
+          <p>Simpan. Ulangi untuk setiap lomba/golongan yang diikuti. <em>Tidak semua lomba harus diikuti</em> — pilih sesuai kemampuan kontingen Anda.</p></div>
+
+        <div class="step"><h4>Tunggu nomor urut & penguncian oleh panitia</h4>
+          <p>Panitia akan memberi <strong>nomor urut tampil</strong> dan <strong>mengunci</strong> regu Anda. Setelah terkunci, susunan regu tidak bisa diubah lagi dan regu siap dinilai oleh juri.</p>
+          <div class="next"><b>Selesai untuk operator.</b> Selanjutnya juri menilai, dan hasil akhir bisa dilihat di papan publik / klasemen.</div></div>
+      </div>
+
+      <div class="note tip"><span class="e">📎</span><div><b>Surat sehat:</b> siswa yang sudah mengunggah surat sehat akan ditandai 📎 di daftar. Jika belum, akan tampil ⚠️ — panitia bisa meminta dokumen ini, jadi sebaiknya diunggah sejak awal.</div></div>
+    </section>
+
+    <!-- ===================== 4. JURI ===================== -->
+    <section id="juri">
+      <div class="sec-head"><div class="sec-no">4</div><h2>Panduan Juri</h2></div>
+      <p class="lead">Bagian ini untuk juri yang memberi nilai pada regu peserta. Anda hanya akan melihat lomba yang memang ditugaskan kepada Anda.</p>
+
+      <div class="steps">
+        <div class="step"><h4>Masuk ke sistem (Login)</h4>
+          <p>Masuk menggunakan akun juri Anda. Setelah masuk, buka menu <span class="menu">Penilaian</span>.</p></div>
+
+        <div class="step"><h4>Pilih lomba yang Anda nilai</h4>
+          <p>Di halaman <span class="menu">Penilaian</span>, tampil daftar lomba yang ditugaskan kepada Anda (beserta jumlah regu yang siap dinilai). Klik lomba yang ingin Anda nilai.</p></div>
+
+        <div class="step"><h4>Pilih golongan</h4>
+          <p>Pada halaman lomba, pilih <strong>golongan</strong> regu yang sedang Anda nilai (misalnya Penggalang). Daftar regu yang siap dinilai akan muncul, diurutkan berdasarkan <strong>nomor urut tampil</strong>.</p>
+          <div class="note tip"><span class="e">🔎</span><div>Penilaian dilakukan pada tingkat <strong>regu/sekolah</strong> berdasarkan nomor urut tampil — bukan per nama siswa.</div></div></div>
+
+        <div class="step"><h4>Isi nilai regu</h4>
+          <p>Klik <span class="menu">✍️ Input Nilai</span> pada regu yang ingin dinilai. Akan muncul daftar <strong>komponen penilaian</strong> (misal: kekompakan, teknik, kerapian). Isi nilai tiap komponen dengan angka <strong>1 sampai 100</strong>.</p>
+          <ul><li>Setiap kali Anda mengetik, <strong>bar nilai</strong> dan <strong>rata-rata sementara</strong> akan bergerak otomatis.</li><li>Tombol simpan baru aktif setelah <em>semua</em> komponen terisi.</li></ul></div>
+
+        <div class="step"><h4>Simpan & kunci nilai</h4>
+          <p>Klik <span class="menu">🔒 Simpan & Kunci Nilai</span>. Nilai akan tersimpan, dirata-rata, dan <strong>terkunci</strong> — setelah ini tombol berubah menjadi <span class="menu">👁️ Lihat</span> (hanya baca).</p>
+          <div class="next"><b>Ulangi</b> langkah 4.4–4.5 untuk seluruh regu di golongan/lomba tersebut.</div></div>
+
+        <div class="step"><h4>Lihat rekap nilai Anda</h4>
+          <p>Buka menu <span class="menu">Rekap Saya</span> untuk melihat seluruh nilai yang sudah Anda berikan, dikelompokkan per lomba. Halaman ini bersifat baca-saja.</p></div>
+      </div>
+
+      <div class="note warn"><span class="e">🔒</span><div><b>Penting:</b> Nilai yang sudah disimpan <strong>tidak bisa diubah oleh juri</strong>. Jika ada kekeliruan, koreksi hanya dapat dilakukan oleh <strong>Admin/Panitia</strong> melalui fitur Revisi Nilai (tercatat otomatis).</div></div>
+    </section>
+
+    <!-- ===================== 5. ADMIN ===================== -->
+    <section id="admin">
+      <div class="sec-head"><div class="sec-no">5</div><h2>Panduan Admin / Panitia</h2></div>
+      <p class="lead">Bagian ini untuk panitia yang mengatur sistem dari hulu ke hilir: data master, verifikasi, penomoran, hingga pengumuman juara.</p>
+
+      <h3>🗂️ A. Menyiapkan Data Master (sekali di awal)</h3>
+      <div class="steps">
+        <div class="step"><h4>Buat Event</h4><p>Di menu <span class="menu">Events</span>, buat event lomba lengkap dengan periode pendaftaran & tanggal pelaksanaan, lalu atur statusnya menjadi <em>aktif</em>.</p></div>
+        <div class="step"><h4>Buat Lomba & Kriteria</h4><p>Di menu <span class="menu">Lombas</span> buat cabang lomba. Lalu di <span class="menu">Kriterias</span>, tentukan komponen penilaian <strong>per golongan</strong> (siaga/penggalang/penegak/pandega) dan aktifkan.</p></div>
+        <div class="step"><h4>Kelola Juri & Penugasan</h4><p>Di <span class="menu">Juris</span> buat akun juri. Lalu di <span class="menu">Penugasan Juri</span>, tentukan juri mana yang menilai lomba mana (satu lomba bisa dinilai beberapa juri).</p></div>
+      </div>
+
+      <h3>💳 B. Verifikasi Pembayaran</h3>
+      <div class="steps">
+        <div class="step"><h4>Periksa & setujui bukti bayar</h4>
+          <p>Buka <span class="menu">Verifikasi Pembayaran</span>. Lihat kontingen yang menunggu, klik <span class="menu">Periksa</span> untuk melihat bukti bayar, lalu <span class="menu">✅ Setujui</span> atau <span class="menu">❌ Tolak</span> (dengan catatan). Setelah disetujui, operator bisa mulai mengisi biodata.</p></div>
+      </div>
+
+      <h3>🔍 C. Verifikasi Biodata</h3>
+      <div class="steps">
+        <div class="step"><h4>Periksa data siswa & pendamping</h4>
+          <p>Buka <span class="menu">Verifikasi Dokumen</span>, pilih kontingen, lalu periksa tiap siswa & pendamping. Klik ikon <span class="menu">👁️</span> untuk melihat <strong>detail lengkap</strong> beserta <strong>surat keterangan sehat</strong>. Setujui (✅) atau tolak (❌ dengan catatan) per orang.</p>
+          <div class="next"><b>Otomatis:</b> bila seluruh siswa & pendamping disetujui, status kontingen berubah menjadi <em>terverifikasi</em>.</div></div>
+      </div>
+
+      <h3>🔢 D. Nomor Urut Tampil & Penguncian</h3>
+      <div class="steps">
+        <div class="step"><h4>Isi nomor urut & kunci regu</h4>
+          <p>Buka <span class="menu">Nomor Urut</span>, pilih event. Isi <strong>nomor urut tampil</strong> pada tiap regu, lalu tekan <span class="menu">🔒 Kunci</span>. Regu yang terkunci berstatus <em>siap</em> dan bisa dinilai juri. Gunakan <span class="menu">🔓 Buka</span> bila perlu ralat (selama belum dinilai).</p></div>
+      </div>
+
+      <h3>🏆 E. Rekap, Juara & Ekspor</h3>
+      <div class="steps">
+        <div class="step"><h4>Lihat rekap & simpan juara per lomba</h4>
+          <p>Buka <span class="menu">Rekap & Juara</span>, pilih lomba. Lihat podium & peringkat (nilai = rata-rata seluruh juri). Klik <span class="menu">🏆 Hitung & Simpan Juara</span> untuk membekukan juara 1–2–3.</p></div>
+        <div class="step"><h4>Lihat Juara Umum</h4>
+          <p>Buka <span class="menu">Juara Umum</span> untuk klasemen akhir lintas lomba (sistem poin: 🥇=3, 🥈=2, 🥉=1). Klik baris untuk melihat rincian medali per lomba.</p></div>
+        <div class="step"><h4>Revisi nilai (bila perlu)</h4>
+          <p>Dari halaman rekap, klik <span class="menu">✏️ Revisi</span> pada regu. Buka segel juri, ubah nilai komponen, lalu simpan. <strong>Setiap revisi tercatat otomatis</strong> (siapa, kapan, nilai lama → baru) di riwayat audit.</p></div>
+        <div class="step"><h4>Unduh / ekspor hasil</h4>
+          <p>Klik <span class="menu">📥 Unduh Rekap</span> lalu pilih format: <strong>Excel (.xlsx)</strong>, <strong>CSV (.csv)</strong>, atau <strong>Cetak / PDF</strong>. Gunakan ini untuk arsip panitia atau pencetakan sertifikat.</p></div>
+      </div>
+    </section>
+
+    <!-- ===================== 6. AKUN ===================== -->
+    <section id="akun">
+      <div class="sec-head"><div class="sec-no">6</div><h2>Akun Masuk (Login)</h2></div>
+      <p class="lead">Daftar akun untuk keperluan <strong>uji coba / demo</strong>. Pada penggunaan sesungguhnya, setiap pengguna masuk dengan akun masing-masing yang disiapkan panitia.</p>
+      <table>
+        <thead><tr><th>Peran</th><th>Email</th><th>Kata Sandi</th></tr></thead>
+        <tbody>
+          <tr><td><span class="badge b-gray">Admin</span></td><td>Gunakan akun admin yang dibuat saat instalasi sistem</td><td><code>(lihat seeder admin)</code></td></tr>
+          <tr><td><span class="badge b-blue">Juri</span></td><td><code>juri1@dummy.test</code> · <code>juri2@dummy.test</code></td><td><code>password123</code></td></tr>
+          <tr><td><span class="badge b-amber">Operator</span></td><td><code>op0@dummy.test</code> s/d <code>op4@dummy.test</code></td><td><code>password123</code></td></tr>
+        </tbody>
+      </table>
+      <div class="note warn"><span class="e">🔐</span><div><b>Keamanan:</b> Untuk penggunaan resmi, <strong>ganti kata sandi bawaan</strong> segera setelah masuk pertama kali, dan jangan membagikan akun antar orang.</div></div>
+    </section>
+
+    <!-- ===================== 7. STATUS ===================== -->
+    <section id="status">
+      <div class="sec-head"><div class="sec-no">7</div><h2>Arti Status & Warna</h2></div>
+      <p class="lead">Sistem menampilkan “lencana” berwarna pada berbagai data. Berikut artinya agar Anda tidak bingung.</p>
+      <h3>Status kontingen / pendaftaran</h3>
+      <table>
+        <thead><tr><th>Status</th><th>Artinya</th></tr></thead>
+        <tbody>
+          <tr><td><span class="badge b-gray">Draft</span></td><td>Kontingen baru dibuat, belum membayar.</td></tr>
+          <tr><td><span class="badge b-amber">Menunggu approval pembayaran</span></td><td>Bukti bayar sudah diunggah, menunggu disetujui panitia.</td></tr>
+          <tr><td><span class="badge b-amber">Menunggu verifikasi dokumen</span></td><td>Pembayaran lolos; biodata menunggu diperiksa panitia.</td></tr>
+          <tr><td><span class="badge b-green">Terverifikasi</span></td><td>Seluruh data disetujui — kontingen sah ikut lomba.</td></tr>
+          <tr><td><span class="badge b-red">Ditolak</span></td><td>Ada yang perlu diperbaiki (lihat catatan), lalu ajukan ulang.</td></tr>
+        </tbody>
+      </table>
+      <h3>Status regu (alokasi)</h3>
+      <table>
+        <thead><tr><th>Status</th><th>Artinya</th></tr></thead>
+        <tbody>
+          <tr><td><span class="badge b-amber">Draft</span></td><td>Regu belum dikunci; operator masih bisa mengubah susunan.</td></tr>
+          <tr><td><span class="badge b-green">Siap</span></td><td>Regu sudah dikunci panitia & siap dinilai juri.</td></tr>
+        </tbody>
+      </table>
+      <h3>Status verifikasi per orang (siswa / pendamping)</h3>
+      <table>
+        <thead><tr><th>Status</th><th>Artinya</th></tr></thead>
+        <tbody>
+          <tr><td><span class="badge b-amber">Menunggu</span></td><td>Belum diperiksa panitia.</td></tr>
+          <tr><td><span class="badge b-green">Disetujui</span></td><td>Lolos verifikasi (data terkunci).</td></tr>
+          <tr><td><span class="badge b-red">Ditolak</span></td><td>Perlu diperbaiki sesuai catatan panitia.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ===================== 8. TIPS ===================== -->
+    <section id="tips">
+      <div class="sec-head"><div class="sec-no">8</div><h2>Tips & Hal Penting</h2></div>
+      <div class="note tip"><span class="e">📤</span><div><b>Unggahan:</b> file bukti bayar & surat sehat maksimal <strong>2 MB</strong>, format <strong>JPG / PNG / PDF</strong>. Foto yang buram dapat ditolak panitia.</div></div>
+      <div class="note tip"><span class="e">👥</span><div><b>Susunan regu:</b> 1 regu = maksimal <strong>10 siswa</strong> + <strong>1 pendamping</strong>. Satu siswa boleh ikut lebih dari satu lomba; satu lomba tidak wajib diikuti semua.</div></div>
+      <div class="note tip"><span class="e">⏳</span><div><b>Menunggu giliran:</b> beberapa tahap membutuhkan tindakan peran lain (mis. operator menunggu admin menyetujui bayar). Ini normal — ikuti petunjuk “setelah ini” pada tiap langkah.</div></div>
+      <div class="note tip"><span class="e">🔒</span><div><b>Data terkunci:</b> data yang sudah disetujui panitia, regu yang sudah dikunci, dan nilai yang sudah disimpan juri <strong>tidak bisa diubah sembarangan</strong> — ini untuk menjaga keadilan lomba.</div></div>
+      <div class="note warn"><span class="e">🌐</span><div><b>Koneksi & akses:</b> jika sistem diakses melalui tautan sementara (demo), pastikan perangkat penyelenggara tetap menyala & terhubung internet selama kegiatan berlangsung.</div></div>
+      <div class="note ok"><span class="e">🖨️</span><div><b>Butuh cetakan?</strong> gunakan fitur <span class="menu">📥 Unduh Rekap</span> → Cetak / PDF untuk mencetak rekap, klasemen, atau arsip panitia.</div></div>
+    </section>
+
+    <!-- ===================== 9. FAQ ===================== -->
+    <section id="faq" class="faq">
+      <div class="sec-head"><div class="sec-no">9</div><h2>Pertanyaan yang Sering Muncul</h2></div>
+
+      <div class="q"><span class="qm">Q.</span><span>Saya sudah unggah bukti bayar, kenapa belum bisa isi biodata?</span></div>
+      <div class="a">Biodata baru bisa diisi setelah panitia <strong>menyetujui pembayaran</strong>. Tunggu status berubah, lalu tombol “Isi Biodata” akan muncul.</div>
+
+      <div class="q"><span class="qm">Q.</span><span>Kenapa tombol edit / hapus pada data saya hilang?</span></div>
+      <div class="a">Data yang sudah <strong>disetujui panitia</strong> otomatis terkunci agar tidak berubah. Bila benar-benar perlu diubah, hubungi panitia.</div>
+
+      <div class="q"><span class="qm">Q.</span><span>Bolehkah satu regu berisi lebih dari 10 siswa?</span></div>
+      <div class="a">Tidak. Maksimal <strong>10 siswa</strong> per regu. Jika peserta lebih, buat regu/alokasi tambahan sesuai ketentuan lomba.</div>
+
+      <div class="q"><span class="qm">Q.</span><span>Juri salah input nilai, bagaimana memperbaikinya?</span></div>
+      <div class="a">Juri tidak dapat mengubah nilai yang sudah terkunci. Minta <strong>panitia</strong> melakukan Revisi Nilai — perubahan akan tercatat otomatis.</div>
+
+      <div class="q"><span class="qm">Q.</span><span>Di mana saya melihat hasil / klasemen akhir?</span></div>
+      <div class="a">Klasemen tampil di <strong>halaman publik</strong> sistem, serta di menu <strong>Rekap & Juara</strong> / <strong>Juara Umum</strong> bagi panitia. Hasil juga bisa diunduh.</div>
+
+      <div class="q"><span class="qm">Q.</span><span>Status kontingen saya “Ditolak”, apa yang harus dilakukan?</span></div>
+      <div class="a">Baca <strong>catatan</strong> yang diberikan panitia, perbaiki data/bukti sesuai catatan, lalu simpan ulang agar masuk antrean verifikasi lagi.</div>
+
+      <div class="q"><span class="qm">Q.</span><span>Apakah semua lomba harus diikuti?</span></div>
+      <div class="a">Tidak. Operator <strong>memilih</strong> lomba yang diikuti sesuai kemampuan kontingen pada menu Alokasi Lomba.</div>
+    </section>
+
+  </div><!-- /body -->
+
+  <footer class="foot">
+    <div><b>PERSIMANU</b> · Sako Pandu Ma'arif NU — LP Ma'arif NU Kab. Jepara</div>
+    <div>Panduan Pengguna · Sistem Penilaian Lomba Kepramukaan</div>
+  </footer>
+
+</div><!-- /doc -->
+</body>
+</html>
